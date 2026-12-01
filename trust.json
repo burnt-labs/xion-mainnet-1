@@ -1,7 +1,10 @@
 {
   "files": {
+    "memory/INDEX.md": "839bd3b0d90cefd159a77d6e719f5cae42aa95d12da861a1be04e26411461503",
+    "memory/notes/manual-binary-distribution-manifests.md": "59c76edca9f4c28a6532efc0dea5a263c51978d3ee450685fcee55ce4870c661",
+    "memory/notes/upgrade-plan-identity-versus-binary-patch-version.md": "d9c618b5684612c4fd38d9e119d1c73279afcf4358d6495535fbb6274d5afa70",
     "stats.json": "d555f0b20b5cd11d5f85e69c1ba1f4d0939f2d3e2b390c5d92fb7a768e151f05"
   },
-  "sealed": "a27da2615e243f90c94fdf721504a7dbaa340d2f",
+  "sealed": "e459bfb5031dd16496a9324dbcb7285058c5cc37",
   "version": 1
 }

@@ -2,5 +2,8 @@
 
 _Generated; do not edit by hand. Read full notes with memory_read._
 
+## gotcha
+- **Manually distributed upgrades can have empty release manifests** (`manual-binary-distribution-manifests`) ["{releases/v34.json,proposals/067-upgrade-v34.json}"] — An empty release manifest can deliberately accompany an upgr
+
 ## module
-- **Upgrade plan identity is distinct from the binary patch version** (`upgrade-plan-release-version-identity`) ["{proposals,releases,release_notes}/**"] — An upgrade plan's name and release-manifest filename identif
+- **Upgrade plan identity is distinct from the manifest's binary patch version** (`upgrade-plan-identity-versus-binary-patch-version`) ["{proposals/*-upgrade-*.json,releases/*.json,release_notes/*.md}"] — A major-version upgrade plan can retain its identity while i
