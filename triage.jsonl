@@ -1,0 +1,1 @@
+{"decision": "full", "delta_files": ["proposals/068-store-one-way-swap-contract.json"], "forced": true, "head": "c1ac8c2a45d92ed103ce8f280c9dcafbfd8ec7ef", "model_decision": "", "only_suggestions": false, "overridden": "", "pr": 47, "prior_head": "", "reason": "the change is larger than triage can be shown in full", "signals": [], "trigger": "push", "ts": 1796319565}
