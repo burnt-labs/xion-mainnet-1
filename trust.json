@@ -3,8 +3,8 @@
     "memory/INDEX.md": "839bd3b0d90cefd159a77d6e719f5cae42aa95d12da861a1be04e26411461503",
     "memory/notes/manual-binary-distribution-manifests.md": "59c76edca9f4c28a6532efc0dea5a263c51978d3ee450685fcee55ce4870c661",
     "memory/notes/upgrade-plan-identity-versus-binary-patch-version.md": "d9c618b5684612c4fd38d9e119d1c73279afcf4358d6495535fbb6274d5afa70",
-    "stats.json": "db091511879f3c953902fd0e686a310ebdced8e02acf09ed01f9a1c41adc1b47"
+    "stats.json": "148042d5aa153a14b7dbef2a2ca8d11b30fd9395c6779dc01b43b206ec0e4054"
   },
-  "sealed": "a036fee8e61f08898871c7114e3e89b40c924c9e",
+  "sealed": "e02f1b3d8784913652943f2c5e250ed44172a861",
   "version": 1
 }
