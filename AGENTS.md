@@ -60,3 +60,9 @@ Binary JSON format:
 |--------|---------|
 | `BURNT_CLAUDE_API_KEY` | Claude Code orchestration |
 | `GITHUB_TOKEN` | PR creation |
+
+## Learned rules
+
+<!-- tribunal:learned-rules:start -->
+- Set the embedded `MsgStoreCode.sender` in contract-upload governance proposals to the governance module address `xion10d07y265gmmuvt4z0w9aw880jnsr700jctf8qc`, not the wallet submitting the proposal.
+<!-- tribunal:learned-rules:end -->
