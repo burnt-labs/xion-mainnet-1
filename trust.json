@@ -1,10 +1,11 @@
 {
   "files": {
-    "memory/INDEX.md": "839bd3b0d90cefd159a77d6e719f5cae42aa95d12da861a1be04e26411461503",
+    "memory/INDEX.md": "2cc183c04174862977c05a5a36944c8d0245a1729887ffab5d9d64546c48a2fa",
+    "memory/notes/governance-code-upload-versus-instantiation-permission.md": "a83adfa1fcce35c34cb778720063fcff243681dbeeb990f96f663f696807a53a",
     "memory/notes/manual-binary-distribution-manifests.md": "59c76edca9f4c28a6532efc0dea5a263c51978d3ee450685fcee55ce4870c661",
     "memory/notes/upgrade-plan-identity-versus-binary-patch-version.md": "d9c618b5684612c4fd38d9e119d1c73279afcf4358d6495535fbb6274d5afa70",
     "stats.json": "50b3d2c7f57137adfaca021b4bf080f6ab68bfeb8a846658a41ea0da72d684e5"
   },
-  "sealed": "ee72e33c387ef46ad5a2b7340a7ca1d73bf65a8d",
+  "sealed": "4f2e0968ce526c84d697257d6e758be1a3b314f6",
   "version": 1
 }
