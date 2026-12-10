@@ -4,8 +4,8 @@
     "memory/notes/governance-code-upload-versus-instantiation-permission.md": "a83adfa1fcce35c34cb778720063fcff243681dbeeb990f96f663f696807a53a",
     "memory/notes/manual-binary-distribution-manifests.md": "59c76edca9f4c28a6532efc0dea5a263c51978d3ee450685fcee55ce4870c661",
     "memory/notes/upgrade-plan-identity-versus-binary-patch-version.md": "d9c618b5684612c4fd38d9e119d1c73279afcf4358d6495535fbb6274d5afa70",
-    "stats.json": "3537e781e9d10f04bfd72bef81bd6f9f13a087511509ea75008f5fe511f37760"
+    "stats.json": "e443f3a0024691669211903fb10beb581e4033f9571a26f38528b846daedf173"
   },
-  "sealed": "7daacaab436f2df1c9a8fb541f5788e1b5efdac5",
+  "sealed": "ed4986b4c97558f0fa96f364bf175284a2233254",
   "version": 1
 }
