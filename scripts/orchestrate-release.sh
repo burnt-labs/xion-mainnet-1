@@ -116,6 +116,9 @@ fetch_release_checksums() {
     fi
   done
 
+  # create-release-pr.sh runs as a child process and reads these from its environment.
+  export DARWIN_AMD64_CHECKSUM DARWIN_ARM64_CHECKSUM LINUX_AMD64_CHECKSUM LINUX_ARM64_CHECKSUM
+
   echo "✅ Real checksums fetched and validated"
 }
 

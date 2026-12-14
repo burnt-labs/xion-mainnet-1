@@ -53,6 +53,12 @@ curl() {
       *) shift ;;
     esac
   done
+  if [[ "$url" == *-checksums.txt ]]; then
+    printf 'curl-checksums %s\n' "$url" >> "$STUB_LOG"
+    cat "$FIXTURE_CHECKSUMS" > "$out"
+    printf '200'
+    return 0
+  fi
   if [ "$url" != "$MODELS_URL" ]; then
     echo "UNEXPECTED_CALL curl $url" >> "$STUB_LOG"
     echo "stub: unexpected curl to $url" >&2
@@ -144,7 +150,7 @@ run_steps() {
   CASE_STATUS=0
   (
     cd "$dir"
-    export SCRIPT_UNDER_TEST STUBS="$WORK/stubs.sh" STUB_LOG SENTINEL MODELS_URL
+    export SCRIPT_UNDER_TEST STUBS="$WORK/stubs.sh" STUB_LOG SENTINEL MODELS_URL FIXTURE_CHECKSUMS="$WORK/checksums.txt"
     export FIXTURE_BODY="${FIXTURE_BODY:-}" FIXTURE_HTTP_CODE="${FIXTURE_HTTP_CODE:-200}" FIXTURE_CURL_EXIT="${FIXTURE_CURL_EXIT:-0}"
     export RELEASE_TAG="$FIXTURE_TAG" VERSION="$FIXTURE_VERSION" PREVIOUS_VERSION="$FIXTURE_PREVIOUS"
     export CALCULATED_HEIGHT="$FIXTURE_HEIGHT" NETWORK_NAME="$FIXTURE_NETWORK" MINTSCAN_CHAIN_ID="$FIXTURE_NETWORK"
@@ -280,6 +286,25 @@ fi
 # The fallback renders the template and the validation gates stay fatal
 # ---------------------------------------------------------------------------
 PIPELINE=(generate_claude_notes create_release_files determine_file_paths substitute_release_notes validate_no_placeholders)
+
+# The checksums come only from fetch_release_checksums (stubbed download), never
+# from the test's environment, so an unexported assignment fails here.
+printf '%s  xiond_99.1.0_%s.tar.gz\n' "$SHA_DARWIN_AMD64" darwin_amd64 "$SHA_DARWIN_ARM64" darwin_arm64 \
+  "$SHA_LINUX_AMD64" linux_amd64 "$SHA_LINUX_ARM64" linux_arm64 > "$WORK/checksums.txt"
+name="fetched checksums reach the release file"
+dir=$(new_repo_sandbox fetched)
+FIXTURE_HTTP_CODE=200 FIXTURE_BODY=$(body 'OK') run_steps "$dir" fetch_release_checksums "${PIPELINE[@]}"
+if [ "$CASE_STATUS" -ne 0 ] || ! grep -q "$SENTINEL" "$CASE_OUT"; then
+  fail "$name" "exit $CASE_STATUS"
+elif ! grep -q "releases/download/$FIXTURE_TAG/xiond-${FIXTURE_TAG#v}-checksums.txt" "$STUB_LOG"; then
+  fail "$name" "checksums were not fetched from the release"
+elif [ "$(grep -oE "checksum=sha256:($SHA_DARWIN_AMD64|$SHA_DARWIN_ARM64|$SHA_LINUX_AMD64|$SHA_LINUX_ARM64)" "$dir/releases/$FIXTURE_VERSION.json" | sort -u | wc -l | tr -d ' ')" -ne 4 ]; then
+  fail "$name" "release file lacks the four fetched checksums"
+elif ! problem=$(check_stub_log); then
+  fail "$name" "$problem"
+else
+  pass "$name"
+fi
 export DARWIN_AMD64_CHECKSUM="$SHA_DARWIN_AMD64" DARWIN_ARM64_CHECKSUM="$SHA_DARWIN_ARM64"
 export LINUX_AMD64_CHECKSUM="$SHA_LINUX_AMD64" LINUX_ARM64_CHECKSUM="$SHA_LINUX_ARM64"
 
