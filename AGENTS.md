@@ -65,4 +65,6 @@ Binary JSON format:
 
 <!-- tribunal:learned-rules:start -->
 - Set the embedded `MsgStoreCode.sender` in contract-upload governance proposals to the governance module address `xion10d07y265gmmuvt4z0w9aw880jnsr700jctf8qc`, not the wallet submitting the proposal.
+
+- Tribunal's data for this repository (review guidance, memory notes and feedback records) is kept at https://github.com/burnt-labs/xion-mainnet-1/tree/tribunal/data; what is kept and who can read it: https://github.com/burnt-labs/tribunal/blob/main/docs/data-policy.md. It is private: ask a Tribunal maintainer for read access.
 <!-- tribunal:learned-rules:end -->
