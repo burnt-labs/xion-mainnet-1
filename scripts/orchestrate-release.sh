@@ -20,6 +20,9 @@ GITHUB_TOKEN="${GITHUB_TOKEN:-}"
 RUN_NUMBER="${RUN_NUMBER:-0}"
 COMMIT_SHA="${COMMIT_SHA:-}"
 
+# shellcheck source=lib/proposal-number.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib/proposal-number.sh"
+
 # ============================================================================
 # FUNCTIONS
 # ============================================================================
@@ -260,13 +263,7 @@ determine_file_paths() {
   ACTUAL_PROPOSAL_FILE=$(find proposals/ -name "*-upgrade-${VERSION}.json" 2>/dev/null | head -1)
 
   if [ -z "$ACTUAL_PROPOSAL_FILE" ]; then
-    LATEST_PROPOSAL=$(ls proposals/ 2>/dev/null | grep -E '^[0-9]{3}-upgrade-v[0-9]+\.json$' | sort -V | tail -1)
-    if [ -z "$LATEST_PROPOSAL" ]; then
-      NEXT_NUM="001"
-    else
-      CURRENT_NUM=$(echo $LATEST_PROPOSAL | cut -d'-' -f1)
-      NEXT_NUM=$(printf "%03d" $((10#$CURRENT_NUM + 1)))
-    fi
+    NEXT_NUM=$(next_proposal_number proposals "$XION_API_URL")
     ACTUAL_PROPOSAL_FILE="proposals/${NEXT_NUM}-upgrade-${VERSION}.json"
   fi
 
@@ -435,18 +432,51 @@ commit_and_push_pr() {
     echo "✅ PR #$PR_NUMBER created"
   fi
 
+  merge_release_pr
+}
+
+# The main ruleset refuses the merge (HTTP 405) until a code owner approves the
+# PR. That is the expected stop for review, not a failed run.
+is_ruleset_refusal() {
+  grep -qE 'HTTP 405|"status": ?"405"' <<< "$1" &&
+    grep -qiE 'Repository rule violations|base branch policy prohibits' <<< "$1"
+}
+
+merge_release_pr() {
   # Squash-merge the PR (API merge produces a signed commit; linear history required by ruleset)
   echo "📋 Merging PR #$PR_NUMBER to $TARGET_BRANCH..."
+  local merge_status=0
   MERGE_RESPONSE=$(gh api \
     -X PUT \
     "repos/${REPO}/pulls/${PR_NUMBER}/merge" \
     -f "merge_method=squash" \
-    -f "commit_title=🚀 Upgrade to Xion $RELEASE_TAG (#${PR_NUMBER})" 2>&1) || {
-      echo "⚠️  Merge failed:"
+    -f "commit_title=🚀 Upgrade to Xion $RELEASE_TAG (#${PR_NUMBER})" 2>&1) || merge_status=$?
+
+  if [ "$merge_status" -ne 0 ]; then
+    if is_ruleset_refusal "$MERGE_RESPONSE"; then
+      local pr_url="https://github.com/${REPO}/pull/${PR_NUMBER}"
+      echo "ℹ️  The $TARGET_BRANCH ruleset refused the merge (HTTP 405):"
       echo "$MERGE_RESPONSE"
-      echo "PR #$PR_NUMBER left open for manual review"
-      return 1
-    }
+      echo "PR #$PR_NUMBER left open: it merges once a code owner approves it."
+      echo "::notice title=Release PR awaits review::PR #$PR_NUMBER ($pr_url) is open; the $TARGET_BRANCH ruleset requires a code owner review before it can merge."
+      if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+        {
+          echo "### Release PR awaits code owner review"
+          echo ""
+          echo "[PR #$PR_NUMBER]($pr_url) for $RELEASE_TAG is open. The \`$TARGET_BRANCH\` ruleset refused the automatic merge (HTTP 405), so it merges once a code owner review approves it."
+          echo ""
+          echo '```'
+          echo "$MERGE_RESPONSE"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+      fi
+      return 0
+    fi
+    echo "⚠️  Merge failed:"
+    echo "$MERGE_RESPONSE"
+    echo "PR #$PR_NUMBER left open for manual review"
+    return 1
+  fi
   echo "✅ PR #$PR_NUMBER merged to $TARGET_BRANCH"
 
   # Delete the upgrade branch after merge

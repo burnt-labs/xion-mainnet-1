@@ -134,6 +134,7 @@ new_repo_sandbox() {
   dir=$(new_notes_sandbox "$1")
   mkdir -p "$dir/scripts"
   cp "$REPO_ROOT/scripts/create-release-pr.sh" "$dir/scripts/"
+  cp -R "$REPO_ROOT/scripts/lib" "$dir/scripts/"
   cp -R "$REPO_ROOT/.github/workflows/templates" "$dir/.github/workflows/"
   cp -R "$REPO_ROOT/proposals" "$REPO_ROOT/releases" "$REPO_ROOT/release_notes" "$dir/"
   echo "$dir"
