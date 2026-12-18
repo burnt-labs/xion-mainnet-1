@@ -1,8 +1,8 @@
 {
   "binaries": {
-    "darwin/amd64": "https://github.com/burnt-labs/xion/releases/download/v35.0.0/xiond_35.0.0_darwin_amd64.tar.gz?checksum=sha256:e56666f52cd41e17d45e3e72c43b3c56666c4b6812f66a3c803dae1705cf92b8",
-    "darwin/arm64": "https://github.com/burnt-labs/xion/releases/download/v35.0.0/xiond_35.0.0_darwin_arm64.tar.gz?checksum=sha256:2e3a33ac488f2840252aafc9837019d213b6a887e896dea6b0b53c28bf6a3f11",
-    "linux/amd64": "https://github.com/burnt-labs/xion/releases/download/v35.0.0/xiond_35.0.0_linux_amd64.tar.gz?checksum=sha256:c147ac5d69f38bfe7486d8a267eb2e1d1d939dfb98f2abe2e499b6497a5e498f",
-    "linux/arm64": "https://github.com/burnt-labs/xion/releases/download/v35.0.0/xiond_35.0.0_linux_arm64.tar.gz?checksum=sha256:0c234f56ec7ac93c70380499fc7cda6af3f5ca3baeb5ebd5feb18652c6a6c84e"
+    "darwin/amd64": "https://github.com/burnt-labs/xion/releases/download/v35.0.1/xiond_35.0.1_darwin_amd64.tar.gz?checksum=sha256:b05a6246f7cff65a30765fd6159119152025c5db69bf0ee1878aefd71c36a671",
+    "darwin/arm64": "https://github.com/burnt-labs/xion/releases/download/v35.0.1/xiond_35.0.1_darwin_arm64.tar.gz?checksum=sha256:e8d9ca60e18ae35d3ff2eadaccc5fc67288ad715de4a3a654a35dd80749171a1",
+    "linux/amd64": "https://github.com/burnt-labs/xion/releases/download/v35.0.1/xiond_35.0.1_linux_amd64.tar.gz?checksum=sha256:c703dfe5adf03a935a911f01d59767aec9a6ad0a5fc7492bec1509b3a60aa9bc",
+    "linux/arm64": "https://github.com/burnt-labs/xion/releases/download/v35.0.1/xiond_35.0.1_linux_arm64.tar.gz?checksum=sha256:f0f51faa9bb2f9c0bdefd53cae11d39cf0b27575124eb64d092fbc2abd01532d"
   }
 }
