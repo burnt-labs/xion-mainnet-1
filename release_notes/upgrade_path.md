@@ -6,13 +6,11 @@ This document outlines the complete upgrade history of the Xion mainnet blockcha
 
 ## Current Status
 
-- **Latest Release**: v21.0.0 (Pending deployment)
-- **Current Mainnet**: v20.0.0
-- **Recommended Version**: v20.0.0
+Mainnet activated v34 at [height 26,271,000](https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v34). The [v35 proposal](../proposals/069-upgrade-v35.json) targets height 27,340,000 using [v35.0.1](v35.md). Activation requires governance approval.
 
-## Complete Upgrade History
+## Earlier upgrades
 
-### Complete Upgrade Timeline
+### Recorded upgrades through v21
 
 | Upgrade Name | Height | Proposal | Recommended | Status |
 |--------------|---------|-----------|--------|---------|
@@ -27,7 +25,7 @@ This document outlines the complete upgrade history of the Xion mainnet blockcha
 | [v18](v18.md) | [7,020,000](https://www.mintscan.io/xion/block/7020000) | [#034](../proposals/034-upgrade-v18.json) | [v18.0.2](https://github.com/burnt-labs/xion/releases/tag/v18.0.2) | ✅ Complete |
 | [v19](v19.md) | [9,150,000](https://www.mintscan.io/xion/block/9150000) | [#040](../proposals/040-upgrade-v19.json) | [v19.0.2](https://github.com/burnt-labs/xion/releases/tag/v19.0.2) | ✅ Complete |
 | [v20](v20.md) | [10,930,000](https://www.mintscan.io/xion/block/10930000) | [#044](../proposals/044-upgrade-v20.json) | [v20.0.0](https://github.com/burnt-labs/xion/releases/tag/v20.0.0) | ✅ Complete |
-| [v21](v21.md) | [12,690,000](https://www.mintscan.io/xion/block/12690000) | [#047](../proposals/047-upgrade-v21.json) | [v21.0.0](https://github.com/burnt-labs/xion/releases/tag/v21.0.0) | 🟡 Pending |
+| [v21](v21.md) | [12,690,000](https://www.mintscan.io/xion/block/12690000) | [#047](../proposals/047-upgrade-v21.json) | [v21.0.0](https://github.com/burnt-labs/xion/releases/tag/v21.0.0) | ✅ Complete |
 
 ## Version Recommendations
 
