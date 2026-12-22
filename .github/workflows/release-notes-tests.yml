@@ -25,8 +25,14 @@ jobs:
 
       - name: Check script syntax
         run: |
+          bash -n scripts/create-release-pr.sh
           bash -n scripts/orchestrate-release.sh
+          bash -n scripts/lib/proposal-number.sh
+          bash -n scripts/tests/proposal-number-test.sh
           bash -n scripts/tests/release-notes-test.sh
 
       - name: Run release notes tests
         run: bash scripts/tests/release-notes-test.sh
+
+      - name: Run proposal number tests
+        run: bash scripts/tests/proposal-number-test.sh
