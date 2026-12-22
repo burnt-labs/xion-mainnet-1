@@ -246,9 +246,13 @@ FIXTURE_CHAIN=id:80 expect_create "existing upgrade file for the version is reus
 FIXTURE_CHAIN=id:80 expect_paths "existing upgrade file for the version is reused" v35 proposals/069-upgrade-v35.json -- "${MAINNET_TAIL[@]}" 069-upgrade-v35.json
 FIXTURE_CHAIN=id:0 expect_create "first proposal" v35.0.0 proposals/001-upgrade-v35.json -- README.json
 
-# The repository's own proposals/ with mainnet's latest id (68) stubbed.
-FIXTURE_CHAIN=id:68 expect_create "this repository's proposals (mainnet at 68)" v35.0.0 proposals/069-upgrade-v35.json --
-FIXTURE_CHAIN=id:68 expect_paths "this repository's proposals (mainnet at 68)" v35 proposals/069-upgrade-v35.json --
+# The repository's own proposals/, with the chain at the highest file. The
+# expected number is read from the file names here, so adding a proposal does not
+# fail this test, and v999 never matches an existing upgrade file.
+REPO_MAX=$(find "$REPO_ROOT/proposals" -name '*.json' -exec basename {} \; | sed -nE 's/^0*([0-9]+)[-_].*/\1/p' | sort -n | tail -n 1)
+REPO_NEXT=$(printf 'proposals/%03d-upgrade-v999.json' "$((REPO_MAX + 1))")
+FIXTURE_CHAIN="id:$REPO_MAX" expect_create "this repository's proposals" v999.0.0 "$REPO_NEXT" --
+FIXTURE_CHAIN="id:$REPO_MAX" expect_paths "this repository's proposals" v999 "$REPO_NEXT" --
 
 # ---------------------------------------------------------------------------
 # Self-merge of the release PR
