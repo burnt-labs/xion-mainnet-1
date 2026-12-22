@@ -1,0 +1,18 @@
+{
+  "messages": [
+    {
+      "@type": "/cosmos.upgrade.v1beta1.MsgSoftwareUpgrade",
+      "authority": "xion10d07y265gmmuvt4z0w9aw880jnsr700jctf8qc",
+      "plan": {
+        "name": "v35",
+        "height": "27340000",
+        "info": "{\"binaries\":{\"darwin/amd64\":\"https://github.com/burnt-labs/xion/releases/download/v35.0.1/xiond_35.0.1_darwin_amd64.tar.gz?checksum=sha256:b05a6246f7cff65a30765fd6159119152025c5db69bf0ee1878aefd71c36a671\",\"darwin/arm64\":\"https://github.com/burnt-labs/xion/releases/download/v35.0.1/xiond_35.0.1_darwin_arm64.tar.gz?checksum=sha256:e8d9ca60e18ae35d3ff2eadaccc5fc67288ad715de4a3a654a35dd80749171a1\",\"linux/amd64\":\"https://github.com/burnt-labs/xion/releases/download/v35.0.1/xiond_35.0.1_linux_amd64.tar.gz?checksum=sha256:c703dfe5adf03a935a911f01d59767aec9a6ad0a5fc7492bec1509b3a60aa9bc\",\"linux/arm64\":\"https://github.com/burnt-labs/xion/releases/download/v35.0.1/xiond_35.0.1_linux_arm64.tar.gz?checksum=sha256:f0f51faa9bb2f9c0bdefd53cae11d39cf0b27575124eb64d092fbc2abd01532d\"}}",
+        "upgraded_client_state": null
+      }
+    }
+  ],
+  "title": "Software Upgrade v35",
+  "summary": "Upgrade xion-mainnet-1 to v35 using xiond v35.0.1 at block 27340000, estimated for December 22, 2026 around 23:30 UTC. The upgrade adds ML-DSA-65 login verification alongside RSA, allows two-key JWK Sets for rotation, restricts audience claims to the module authority by default, and raises the DKIM minimum to 2048 bits. It also updates verification key validation and genesis import. No stores are added or removed. The plan includes four binary URLs and SHA-256 checksums for the build from commit be3862fe3b58d5f50c0e9442a88890b3496dce13. See https://github.com/burnt-labs/xion/releases/tag/v35.0.1",
+  "deposit": "1000000000uxion",
+  "expedited": false
+}
