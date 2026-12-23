@@ -1,9 +1,9 @@
 {
   "files": {
-    "memory/INDEX.md": "18e71440fa187791e28373fbf538b87e94fc40a1388b521b0da65dbab3e9a444",
-    "memory/notes/governance-proposal-number-namespace.md": "1bfd23dbc64a6c443351faafb39e24a59c4541925bfbd24bb15ab76bdb3a07b4",
+    "memory/INDEX.md": "9cb6715865598f90e12e28d66fbec3751943942a42d66b828055bc4e904ddbef",
+    "memory/notes/governance-proposal-number-namespace.md": "ff47dfafd38dd4a3d19653047c5ce75803ecb0168d7ce853dd065ba909b37571",
     "stats.json": "2897d52f1409f749b699126d98edc73ea427965eff749a872b2f8905fb1fd0f5"
   },
-  "sealed": "2d57e37e3f5f2da1641dac9fc08d663a8024eb8e",
+  "sealed": "91ac5b0a1631ff126a64bcb56ed146df86b35d21",
   "version": 1
 }

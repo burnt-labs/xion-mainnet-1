@@ -1,14 +1,16 @@
 ---
 title: Upgrade proposal numbers share the governance proposal namespace
 type: gotcha
-scope: "scripts/*.sh"
+scope: "scripts/**/*.sh"
 confidence: 0.99
-sources: [57, 58]
-updated: 2026-12-18
+sources: [57, 58, 62]
+updated: 2026-12-23
 ---
 New upgrade proposal numbers must account for non-upgrade governance proposals, not just previous upgrades.
-The checkout contains `067-upgrade-v34.json` followed by `068-store-one-way-swap-contract.json`; an upgrade-only scan therefore selects an already occupied prefix, 068.
-`scripts/create-release-pr.sh:125-137` still scans only three-digit `*-upgrade-vN.json` names and checks only the exact new upgrade filename, so its collision loop does not protect against another proposal type.
-`determine_file_paths` in `scripts/orchestrate-release.sh` duplicates the upgrade-only calculation for its fallback path.
-Review numbering changes across both callers; include all numeric proposal prefixes (legacy names also use underscores) and the latest chain proposal ID when allocating a new number.
-PR #58 proposes the shared allocator and warning-backed file-only fallback; that helper is not yet present in this checkout.
+`scripts/lib/proposal-number.sh` allocates one past the larger of all numeric proposal-file prefixes and the latest chain proposal ID; both `NNN-` and legacy `NNN_` prefixes count.
+Both `create-release-pr.sh` and `determine_file_paths` in `orchestrate-release.sh` use this shared allocator when no upgrade file exists for the version.
+An existing `*-upgrade-<version>.json` is reused instead, even if the chain has a higher ID.
+Missing or unreadable chain data deliberately falls back to the file maximum with a warning on stderr.
+The motivating collision was upgrade 068 versus `068-store-one-way-swap-contract.json`, following upgrade 067.
+Review numbering changes across both callers; keep allocation regression cases distinct from existing-version reuse cases.
+`scripts/tests/proposal-number-test.sh:249-255` derives the checkout's maximum prefix and uses absent version v999 so newly added proposals cannot silently turn allocation tests into reuse tests; CI runs this offline suite in `release-notes-tests.yml`.
