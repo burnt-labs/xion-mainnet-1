@@ -1,9 +1,10 @@
 {
   "files": {
-    "memory/INDEX.md": "9cb6715865598f90e12e28d66fbec3751943942a42d66b828055bc4e904ddbef",
+    "memory/INDEX.md": "fcc12ad89a6505a94ae6c8cf275adecf82605506bca8cf49e69117ce5593ceca",
     "memory/notes/governance-proposal-number-namespace.md": "ff47dfafd38dd4a3d19653047c5ce75803ecb0168d7ce853dd065ba909b37571",
+    "memory/notes/upgrade-plan-manifest-indirection.md": "72a86f46ee3ad1741bdef9051a16ec1a1ec0f1a1598a536be07f7847c1299ec6",
     "stats.json": "d7398c7ce13a35636869122f455877c386b9ddc1a70f30907d29b2e8b686544d"
   },
-  "sealed": "d1c33ca9a9dbc0d54db585aaf45295ae4169ba19",
+  "sealed": "060e967f963048b3196cf28f4ffda6fd2ab159d5",
   "version": 1
 }
