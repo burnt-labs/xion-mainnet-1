@@ -6,7 +6,7 @@ This document outlines the complete upgrade history of the Xion mainnet blockcha
 
 ## Current Status
 
-Mainnet activated v34 at [height 26,271,000](https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v34). [Proposal 70](../proposals/070-upgrade-v35.json) supersedes cancelled proposal 69. If approved, [v35.0.1](v35.md) activates at height **27,328,000**, estimated for December 22, 2026 at noon CST (18:00 UTC).
+Mainnet activated v35 at [height 27,328,000](https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v35). [Proposal 71](../proposals/071-upgrade-v36.json) proposes [v36.0.0](v36.md) at height **28,078,000**, estimated for January 6, 2027 at noon CST (18:00 UTC).
 
 ## Earlier upgrades
 
