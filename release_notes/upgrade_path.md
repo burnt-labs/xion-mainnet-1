@@ -1,12 +1,12 @@
-# Xion Mainnet Upgrade Path
+# VERONA Mainnet Upgrade Path
 
 ## Overview
 
-This document outlines the complete upgrade history of the Xion mainnet blockchain, including all governance proposals, upgrade heights, and recommended versions for each release.
+This document outlines the complete upgrade history of VERONA mainnet, including all governance proposals, upgrade heights, and recommended versions for each release.
 
 ## Current Status
 
-Mainnet activated v34 at [height 26,271,000](https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v34). [Proposal 70](../proposals/070-upgrade-v35.json) supersedes cancelled proposal 69. If approved, [v35.0.1](v35.md) activates at height **27,328,000**, estimated for December 22, 2026 at noon CST (18:00 UTC).
+Mainnet activated v35 at [height 27,328,000](https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v35). [Proposal 71](../proposals/071-upgrade-v36.json) proposes [v36.0.0](v36.md) at height **28,074,000**, estimated for January 6, 2027 around 11:00 AM EST (16:00 UTC).
 
 ## Earlier upgrades
 
@@ -81,7 +81,7 @@ For upgrade support and questions:
 
 - GitHub Issues: [burnt-labs/xion/issues](https://github.com/burnt-labs/xion/issues)
 - Documentation: Check individual release notes for detailed upgrade instructions
-- Community: Xion Discord and Telegram channels
+- Community: VERONA Discord and Telegram channels
 
 ---
 
