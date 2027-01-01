@@ -1,13 +1,15 @@
 ---
-title: Upgrade plan names identify mutable binary manifests, not exact binary versions
+title: Upgrade plans select binaries through URL or inline manifests
 type: module
 scope: "{proposals,releases}/**/*.json"
-confidence: 0.97
-sources: [65]
-updated: 2026-12-31
+confidence: 0.98
+sources: [65, 66]
+updated: 2027-01-01
 ---
-Upgrade plans reference `main/releases/vN.json` through `plan.info`; the plan name need not match the full binary release version.
-For example, `048-upgrade-v25.json` names `v25`, while its manifest currently selects v25.0.1; `054-upgrade-v28.json` similarly names `v28` but selects v28.1.0.
-These URLs reference mutable `main`, not a commit-pinned copy: replacing an old manifest changes what that historical plan resolves to.
-PR #65 makes historical binary replacements conditional on a genesis replay covering the version's entire height range without AppHash or consensus failure; versions still under replay retain their existing binaries.
-Review historical manifest updates as replay-sensitive binary replacements, not as new governance plan names or a requirement to make every version use the newest patch.
+A plan name such as `v25` identifies the upgrade, not the full binary release version; inspect `plan.info` to determine binary selection.
+Historical plans such as `048-upgrade-v25.json` and `054-upgrade-v28.json` use `main/releases/vN.json` URLs, currently selecting v25.0.1 and v28.1.0 respectively.
+Those URLs reference mutable `main`: replacing their manifests changes what the historical plans resolve to.
+PR #65 conditions historical binary replacements on a genesis replay covering the version's entire height range without AppHash or consensus failure; versions still under replay retain their existing binaries.
+By contrast, `069-upgrade-v35.json` and `070-upgrade-v35.json` embed a JSON-encoded `binaries` object directly in `plan.info`; their four URLs and checksums match `releases/v35.json`.
+For inline plans, changing the separate release manifest does not change the proposal's embedded binary selection or require that manifest to be merged before submission; PR #66 uses this same format.
+Review the actual `info` representation before assessing merge dependencies or historical replacement effects, and compare inline URLs/checksums with the companion manifest when both are supplied.
