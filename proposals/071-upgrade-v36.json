@@ -5,14 +5,14 @@
       "authority": "xion10d07y265gmmuvt4z0w9aw880jnsr700jctf8qc",
       "plan": {
         "name": "v36",
-        "height": "28078000",
+        "height": "28074000",
         "info": "{\"binaries\":{\"darwin/amd64\":\"https://github.com/burnt-labs/xion/releases/download/v36.0.0/xiond_36.0.0_darwin_amd64.tar.gz?checksum=sha256:1191c20827c60ceaa78a84093ec62998b0895715d7eecb09e2017297904d8fba\",\"darwin/arm64\":\"https://github.com/burnt-labs/xion/releases/download/v36.0.0/xiond_36.0.0_darwin_arm64.tar.gz?checksum=sha256:fc3fe62054a758215c5cd69d2ce32c6e6784359e3aed57d99fcae50720565fb1\",\"linux/amd64\":\"https://github.com/burnt-labs/xion/releases/download/v36.0.0/xiond_36.0.0_linux_amd64.tar.gz?checksum=sha256:469476d5158db0393c99c8613a5d94bdf1f8cb8fcdeec55c338c346a7dc4625f\",\"linux/arm64\":\"https://github.com/burnt-labs/xion/releases/download/v36.0.0/xiond_36.0.0_linux_arm64.tar.gz?checksum=sha256:79db9952dd77344c3f2accdd1dcd51ba360daa4d9b6e43ccc2f04ffd66462d9f\"}}",
         "upgraded_client_state": null
       }
     }
   ],
   "title": "Software Upgrade v36",
-  "summary": "Upgrade xion-mainnet-1 to v36 (Segrè) using xiond v36.0.0 at block 28078000, estimated for January 6, 2027 around 18:00 UTC (12:00 PM CST). The upgrade adds an on-chain lookup of accounts by authenticator, lets contracts verify ML-DSA-65 and SLH-DSA signatures, prepares smart accounts for native signature verification, and lets governance restore a revoked DKIM key. It also includes correctness, state export and dependency updates. No stores are added or removed. Nodes with the indexer enabled need to rebuild its index once after the upgrade. The plan includes four binary URLs and SHA-256 checksums for the build from commit d525858c8c40a00c696b8a518a555fe050cd8727, which xion-testnet-2 has run since December 30, 2026. See https://github.com/burnt-labs/xion/releases/tag/v36.0.0",
+  "summary": "Upgrade xion-mainnet-1 to v36 (Segrè) using xiond v36.0.0 at block 28074000, estimated for January 6, 2027 around 16:00 UTC (11:00 AM EST). The upgrade adds an on-chain lookup of accounts by authenticator, lets contracts verify ML-DSA-65 and SLH-DSA signatures, prepares smart accounts for native signature verification, and lets governance restore a revoked DKIM key. It also includes correctness, state export and dependency updates. No stores are added or removed. Nodes with the indexer enabled need to rebuild its index once after the upgrade. The plan includes four binary URLs and SHA-256 checksums for the build from commit d525858c8c40a00c696b8a518a555fe050cd8727, which xion-testnet-2 has run since December 30, 2026. See https://github.com/burnt-labs/xion/releases/tag/v36.0.0",
   "deposit": "1000000000uxion",
   "expedited": false
 }
