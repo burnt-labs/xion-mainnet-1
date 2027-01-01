@@ -1,8 +1,8 @@
-# Xion Mainnet Upgrade Path
+# VERONA Mainnet Upgrade Path
 
 ## Overview
 
-This document outlines the complete upgrade history of the Xion mainnet blockchain, including all governance proposals, upgrade heights, and recommended versions for each release.
+This document outlines the complete upgrade history of VERONA mainnet, including all governance proposals, upgrade heights, and recommended versions for each release.
 
 ## Current Status
 
@@ -81,7 +81,7 @@ For upgrade support and questions:
 
 - GitHub Issues: [burnt-labs/xion/issues](https://github.com/burnt-labs/xion/issues)
 - Documentation: Check individual release notes for detailed upgrade instructions
-- Community: Xion Discord and Telegram channels
+- Community: VERONA Discord and Telegram channels
 
 ---
 
